@@ -1,0 +1,35 @@
+﻿<Window x:Class="LoanApp.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LoanApp – harmonogram" Height="700" Width="1200">
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Top" Orientation="Vertical">
+            <WrapPanel Margin="0,0,0,10">
+                <TextBlock Text="Typ rat:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <ComboBox x:Name="LoanKindCombo" Width="170" Margin="0,0,12,0"/>
+
+                <TextBlock Text="Kwota:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBox x:Name="PrincipalBox" Width="120" Margin="0,0,12,0"/>
+
+                <TextBlock Text="% rocznie:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBox x:Name="RateBox" Width="80" Margin="0,0,12,0"/>
+
+                <TextBlock Text="Miesiące:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBox x:Name="MonthsBox" Width="80" Margin="0,0,12,0"/>
+
+                <TextBlock Text="Start:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <DatePicker x:Name="StartDatePicker" Width="140" Margin="0,0,12,0"/>
+
+                <Button Content="Generuj" Width="90" Margin="0,0,8,0" Click="Generate_Click"/>
+                <Button Content="Sortuj: nr" Width="90" Margin="0,0,8,0" Click="SortNr_Click"/>
+                <Button Content="Sortuj: rata" Width="110" Margin="0,0,8,0" Click="SortTotal_Click"/>
+                <Button Content="Zapisz JSON" Width="110" Margin="0,0,8,0" Click="Save_Click"/>
+                <Button Content="Wczytaj JSON" Width="110" Click="Load_Click"/>
+            </WrapPanel>
+
+            <TextBlock x:Name="SummaryText" FontWeight="SemiBold"/>
+        </StackPanel>
+
+        <DataGrid x:Name="ScheduleGrid" AutoGenerateColumns="True" IsReadOnly="True"/>
+    </DockPanel>
+</Window>
